@@ -1,0 +1,56 @@
+Step 1: Sensor Integration
+Connect the analog pH sensor and temperature sensor to an ESP8266 microcontroller.
+
+These sensors will read real-time water parameters from the aquaponics system.
+
+🔹 Step 2: IoT Data Handling
+Program the ESP8266 to:
+
+Read sensor data periodically.
+
+Send data to Firebase (cloud database).
+
+Connect a Firebase-compatible application to retrieve and display this data.
+
+🔹 Step 3: Data to Application
+From Firebase, the application (dashboard or mobile/web app) fetches the sensor data.
+
+This allows remote monitoring of water conditions.
+
+🔹 Step 4: Image Acquisition
+Use a mobile camera to scan the plants periodically.
+
+The image is then sent to the microcontroller (ESP8266 or companion controller) for preprocessing.
+
+🔹 Step 5: Image Preprocessing
+Preprocess the captured image:
+
+Resize
+
+Normalize
+
+Possibly convert to grayscale or enhance features
+
+🔹 Step 6: AI-based Disease Detection
+Use a pretrained AI model (TensorFlow + CNN) hosted via Firebase or embedded locally.
+
+The model classifies whether the plant is healthy or diseased based on visual features.
+
+🔹 Step 7: Disease Analysis
+Perform image comparison between current image and trained healthy/diseased images.
+
+Determine the status of the plant.
+
+🔹 Step 8: Display Health Status
+Display results in the dashboard:
+
+Status: Healthy / Diseased
+
+Suggested precautions or solutions if diseased
+
+🔹 Step 9: Automated Feeding Control
+Use an Arduino Nano to manage feeding operations.
+
+If the timer condition is satisfied, the Arduino:
+
+Triggers a servo motor to open or close a valve for feeding the fish.
